@@ -1,0 +1,117 @@
+ *Code 01: Greeting Component
+Original (JavaScript)
+js
+Copier
+Modifier
+import React from 'react'; 
+const Greeting = ({ name }) => { 
+  return <div>Hello, {name}!</div>;
+};
+export default Greeting;
+✅ Converted to TypeScript
+tsx
+Copier
+Modifier
+import React from "react";
+
+// 1️⃣ Define the type for props
+// In TypeScript, we must explicitly type the props.
+// Here, 'name' is a string.
+interface GreetingProps {
+  name: string;
+}
+
+// 2️⃣ Add the props type to the functional component
+const Greeting: React.FC<GreetingProps> = ({ name }) => {
+  return <div>Hello, {name}!</div>;
+};
+
+export default Greeting;
+🔎 Steps for conversion:
+Create an interface GreetingProps to describe the shape of the props (here only name: string).
+
+Add the type to the component with React.FC<GreetingProps>.
+
+That way, TypeScript enforces passing a string to name.
+
+*Code 02: Counter Component
+Original (JavaScript)
+js
+Copier
+Modifier
+import React, { Component } from 'react'; 
+
+class Counter extends Component { 
+  state = { count: 0 }; 
+
+  increment = () => {
+    this.setState({ count: this.state.count + 1 }); 
+  }; 
+
+  render() { 
+    return ( 
+      <div> 
+        <p>Count: {this.state.count}</p> 
+        <button onClick={this.increment}>Increment</button> 
+      </div> 
+    );
+  }
+} 
+
+export default Counter;
+✅ Converted to TypeScript
+tsx
+Copier
+Modifier
+import React, { Component } from "react";
+
+// 1️⃣ Define Props interface
+// This component does not expect any props, so it's empty for now.
+interface CounterProps {}
+
+// 2️⃣ Define State interface
+// The state has only one property: count (a number).
+interface CounterState {
+  count: number;
+}
+
+// 3️⃣ Extend Component with proper typing for Props and State
+class Counter extends Component<CounterProps, CounterState> {
+  // 4️⃣ Initialize state with type safety
+  state: CounterState = {
+    count: 0,
+  };
+
+  // 5️⃣ Increment method remains the same
+  increment = () => {
+    this.setState({ count: this.state.count + 1 });
+  };
+
+  render() {
+    return (
+      <div>
+        <p>Count: {this.state.count}</p>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+export default Counter;
+🔎 Steps for conversion:
+Create CounterProps interface → here it’s empty since no props are passed.
+
+Create CounterState interface → { count: number }.
+
+Extend Component<CounterProps, CounterState> to give the class correct typing.
+
+Type the state property explicitly as CounterState.
+
+increment function stays the same, but TypeScript now ensures count is always a number.
+
+✅ Now both components are fully typed and TypeScript will catch errors if:
+
+Greeting is called without a string name.
+
+Counter’s state is modified incorrectly (e.g., setting count to a string).
+
